@@ -32,13 +32,13 @@
     },
     {
       "path": "README.md",
-      "sha256": "6771693664b1926e8184bfea49d2df2a22dba887b97d0b9c284770ca00a70407",
-      "size_bytes": 6860
+      "sha256": "3710d613a4136cff2cffae519c0f261501318de1ad25d0ef2ec5b753e2fede03",
+      "size_bytes": 11669
     },
     {
       "path": "REPRODUCIBILITY.md",
-      "sha256": "d027ff165354c0c347c2400a20368232cc9f5f0be387400590f7098f872c8cdf",
-      "size_bytes": 3092
+      "sha256": "a6bb44800b73eb438a585f4ce90be473f22a5a6c1ac7dbb29e3f8c2495adadef",
+      "size_bytes": 4287
     },
     {
       "path": "SELECTION_REVIEW.md",
