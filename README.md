@@ -34,7 +34,7 @@ However, the direct FGAN-versus-MBB comparison did not show a statistically sign
 
 At alpha = 0.50, both FGAN and MBB also retained corrected evidence of improvement relative to Real-only. Larger synthetic-to-real ratios did not show the same consistent evidence of improvement.
 
-Synthetic-only training performed worse than Real-only, indicating that the generated windows should not be interpreted as a replacement for real training data in this experiment.
+Synthetic-only training produced a higher mean MASE than Real-only training in this experiment; however, this difference was not statistically significant after Holm correction.
 
 Full outer-test results, inferential comparisons, seed-level summaries, and confidence intervals are documented in:
 
