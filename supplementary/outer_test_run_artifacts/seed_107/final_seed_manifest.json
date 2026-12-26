@@ -1,0 +1,13 @@
+{
+  "seed": 107,
+  "gan_updates": 1800,
+  "gan_batch_size": 64,
+  "critic_steps": 3,
+  "gan_width": 64,
+  "predictor": "ResidualMLP",
+  "predictor_updates": 500,
+  "predictor_batch_size": 64,
+  "selected_alpha": 0.25,
+  "filter": "training-only q10-q90 NN",
+  "pools_matched_for_FGAN_MBB": true
+}

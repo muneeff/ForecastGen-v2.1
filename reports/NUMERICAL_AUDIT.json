@@ -1,0 +1,225 @@
+{
+  "final_csv_rows": 38304,
+  "series": 342,
+  "outer_seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "per_series_means": {
+    "Real-only": {
+      "n_series": 342,
+      "mean_MASE": 0.7604310323666897,
+      "median_MASE": 0.6993152427378169,
+      "mean_sMAPE": 23.753974166309256
+    },
+    "FGAN 0.25": {
+      "n_series": 342,
+      "mean_MASE": 0.7530438341643566,
+      "median_MASE": 0.6824910827385848,
+      "mean_sMAPE": 23.413409818613896,
+      "favorable_seed_count_lower_cohort_MASE": 5
+    },
+    "MBB 0.25": {
+      "n_series": 342,
+      "mean_MASE": 0.752289555534276,
+      "median_MASE": 0.6878904508712975,
+      "mean_sMAPE": 23.3529515481564,
+      "favorable_seed_count_lower_cohort_MASE": 7
+    },
+    "FGAN 0.50": {
+      "n_series": 342,
+      "mean_MASE": 0.7541656588793766,
+      "median_MASE": 0.6766045640114344,
+      "mean_sMAPE": 23.367087704321857
+    },
+    "MBB 0.50": {
+      "n_series": 342,
+      "mean_MASE": 0.757405182706335,
+      "median_MASE": 0.6861280312415414,
+      "mean_sMAPE": 23.390424957996746
+    },
+    "FGAN 1": {
+      "n_series": 342,
+      "mean_MASE": 0.7629860410222553,
+      "median_MASE": 0.6848547791148422,
+      "mean_sMAPE": 23.46670549435562
+    },
+    "MBB 1": {
+      "n_series": 342,
+      "mean_MASE": 0.7616906916730027,
+      "median_MASE": 0.6853140905385531,
+      "mean_sMAPE": 23.352837538297813
+    },
+    "FGAN 2": {
+      "n_series": 342,
+      "mean_MASE": 0.7763516806695052,
+      "median_MASE": 0.6887958130609088,
+      "mean_sMAPE": 23.640800246571402
+    },
+    "MBB 2": {
+      "n_series": 342,
+      "mean_MASE": 0.7733375850458531,
+      "median_MASE": 0.695791596367649,
+      "mean_sMAPE": 23.333240839725985
+    },
+    "Raw FGAN 0.25": {
+      "n_series": 342,
+      "mean_MASE": 0.757705087001777,
+      "median_MASE": 0.6834212996848938,
+      "mean_sMAPE": 23.38619631583949
+    },
+    "Synthetic-only": {
+      "n_series": 342,
+      "mean_MASE": 0.821221392967986,
+      "median_MASE": 0.7226680361072565,
+      "mean_sMAPE": 24.279795944247034
+    }
+  },
+  "window_counts_and_history_ranges": {
+    "series": 342,
+    "development_history_range": [
+      48,
+      61
+    ],
+    "internal_training_history_range": [
+      30,
+      43
+    ],
+    "internal_window_total": 1501,
+    "outer_development_window_total": 7657
+  },
+  "internal_validation_mean_MASE": [
+    {
+      "arm": "real_only",
+      "alpha": 0.0,
+      "MASE": 0.9510768720492846
+    },
+    {
+      "arm": "real_plus_fgan",
+      "alpha": 0.25,
+      "MASE": 0.9332121217508863
+    },
+    {
+      "arm": "real_plus_fgan",
+      "alpha": 0.5,
+      "MASE": 0.9446963390019626
+    },
+    {
+      "arm": "real_plus_fgan",
+      "alpha": 1.0,
+      "MASE": 0.9459796048142463
+    },
+    {
+      "arm": "real_plus_fgan",
+      "alpha": 2.0,
+      "MASE": 0.9601659588039774
+    },
+    {
+      "arm": "real_plus_fgan_raw",
+      "alpha": 0.25,
+      "MASE": 0.9378224020611932
+    },
+    {
+      "arm": "real_plus_mbb",
+      "alpha": 0.25,
+      "MASE": 0.9382264342654204
+    },
+    {
+      "arm": "real_plus_mbb",
+      "alpha": 0.5,
+      "MASE": 0.9563612283256985
+    },
+    {
+      "arm": "real_plus_mbb",
+      "alpha": 1.0,
+      "MASE": 0.9570603207368665
+    },
+    {
+      "arm": "real_plus_mbb",
+      "alpha": 2.0,
+      "MASE": 0.980576791630485
+    }
+  ],
+  "phase2_diagnostics_mean_and_seed_SD": {
+    "FGAN_raw_normalized_W9": [
+      0.21347765393747964,
+      0.005265263918677115
+    ],
+    "FGAN_filtered_normalized_W9": [
+      0.3750191623469299,
+      0.009345819723682808
+    ],
+    "FGAN_matched_normalized_W9": [
+      0.3744416103592383,
+      0.009796246280463678
+    ],
+    "MBB_raw_normalized_W9": [
+      0.28550260164773655,
+      0.0015823337033279877
+    ],
+    "MBB_filtered_normalized_W9": [
+      0.45275685235926255,
+      0.006616289744767577
+    ],
+    "MBB_matched_normalized_W9": [
+      0.45275685235926255,
+      0.006616289744767577
+    ],
+    "FGAN_raw_mean_abs_ACF_gap": [
+      0.07602891550675314,
+      0.0019406736784445978
+    ],
+    "FGAN_filtered_mean_abs_ACF_gap": [
+      0.1262538124169127,
+      0.003993901934179538
+    ],
+    "FGAN_matched_mean_abs_ACF_gap": [
+      0.12608879735559367,
+      0.0043106447999262595
+    ],
+    "MBB_raw_mean_abs_ACF_gap": [
+      0.10110881469575139,
+      0.000592645513376765
+    ],
+    "MBB_filtered_mean_abs_ACF_gap": [
+      0.15494825772972934,
+      0.0025369461813975606
+    ],
+    "MBB_matched_mean_abs_ACF_gap": [
+      0.15494825772972934,
+      0.0025369461813975606
+    ],
+    "FGAN_raw_first_difference_W": [
+      0.027930185432326227,
+      0.0020372789734480652
+    ],
+    "FGAN_filtered_first_difference_W": [
+      0.1720064141006225,
+      0.006406055840572393
+    ],
+    "FGAN_matched_first_difference_W": [
+      0.17137959104813633,
+      0.0065406532724563435
+    ],
+    "MBB_raw_first_difference_W": [
+      0.03993624390492677,
+      0.0011358511642704193
+    ],
+    "MBB_filtered_first_difference_W": [
+      0.20436734159758768,
+      0.004147018605551625
+    ],
+    "MBB_matched_first_difference_W": [
+      0.20436734159758768,
+      0.004147018605551625
+    ]
+  }
+}

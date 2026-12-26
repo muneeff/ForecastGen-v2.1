@@ -1,0 +1,23 @@
+{
+  "source_archive": "m3_monthly_dataset.zip",
+  "source_tsf_member": "m3_monthly_dataset.tsf",
+  "total_series": 1428,
+  "selected_series": 342,
+  "development_length_min": 48,
+  "development_length_max": 61,
+  "outer_horizon": 18,
+  "development_length_counts": {
+    "48": 2,
+    "50": 19,
+    "51": 264,
+    "52": 2,
+    "53": 33,
+    "54": 15,
+    "55": 1,
+    "56": 3,
+    "58": 1,
+    "60": 1,
+    "61": 1
+  },
+  "domain_metadata": "not present in the source TSF attributes; no domain subgroup claims should be made from this file alone"
+}

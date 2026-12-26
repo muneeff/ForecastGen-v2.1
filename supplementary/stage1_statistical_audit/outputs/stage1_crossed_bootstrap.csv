@@ -1,0 +1,4 @@
+comparison,observed_mean_delta_MASE,crossed_bootstrap_CI95_low,crossed_bootstrap_CI95_high,bootstrap_reps,bootstrap_seed,resampling_scheme
+FGAN 0.25 - Real-only,-0.007387198202333065,-0.019177330185027843,0.003100494791583389,100000,20261226,independent resampling of 342 series and 10 seed indices; paired arm contrasts preserved
+MBB 0.25 - Real-only,-0.008141476832413817,-0.019654489657992456,0.002634700959845996,100000,20261226,independent resampling of 342 series and 10 seed indices; paired arm contrasts preserved
+FGAN 0.25 - MBB 0.25,0.000754278630080751,-0.0034140212586873052,0.004477967380285214,100000,20261226,independent resampling of 342 series and 10 seed indices; paired arm contrasts preserved

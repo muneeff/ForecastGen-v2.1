@@ -1,0 +1,87 @@
+{
+  "package": "ForecastGen_v2.1",
+  "research_stage": "outer_test_completed_and_analyzed",
+  "dataset": {
+    "name": "M3 Monthly",
+    "source_series": 1428,
+    "selected_short_series": 342,
+    "development_length_range": [
+      48,
+      61
+    ],
+    "outer_horizon_months": 18,
+    "context_months": 12,
+    "forecast_horizon_months": 18,
+    "internal_training_windows": 1501,
+    "full_development_training_windows_per_outer_seed": 7657
+  },
+  "internal_validation": {
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "selected_alpha": 0.25,
+    "selection_stage": "internal_validation_only",
+    "predictor": "ResidualMLP",
+    "source_artifact": "results/validation_internal/selected_alpha.json"
+  },
+  "outer_test": {
+    "status": "completed",
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "n_series": 342,
+    "n_learned_arms": 11,
+    "n_predeclared_comparisons": 11,
+    "per_seed_learned_rows": 3762,
+    "aggregate_learned_rows": 37620,
+    "fixed_baseline_rows": 684,
+    "aggregate_total_rows": 38304,
+    "primary_metric": "seasonal MASE, period 12",
+    "analysis_unit": "series after averaging each series across ten predeclared seeds",
+    "test": "two-sided Wilcoxon signed-rank",
+    "multiplicity_adjustment": "Holm across 11 comparisons",
+    "bootstrap_replicates": 30000,
+    "bootstrap_interval": "95% percentile paired bootstrap over series; pointwise, not simultaneous",
+    "real_only_mean_MASE": 0.760431,
+    "real_plus_fgan_alpha_0_25_mean_MASE": 0.753044,
+    "real_plus_mbb_alpha_0_25_mean_MASE": 0.75229,
+    "fgan_alpha_0_25_vs_real_only_mean_delta": -0.007387,
+    "fgan_alpha_0_25_vs_real_only_holm_p": 4e-06,
+    "mbb_alpha_0_25_vs_real_only_mean_delta": -0.008141,
+    "mbb_alpha_0_25_vs_real_only_holm_p": 3e-06,
+    "fgan_alpha_0_25_vs_mbb_alpha_0_25_mean_delta": 0.000754,
+    "fgan_alpha_0_25_vs_mbb_alpha_0_25_holm_p": 1.0,
+    "outer_horizon_consumed": true
+  },
+  "software_verification": {
+    "pytest_tests_passed": 14,
+    "smoke_test": "PASS",
+    "outer_evaluation": "completed for all ten seeds",
+    "statistical_analysis": "OUTER-TEST ANALYSIS PASS",
+    "runtime_versions": "See results/outer_test_v1/experiment_manifest.json; do not infer versions from a different build environment."
+  },
+  "scientific_limits": [
+    "The results concern one selected M3 Monthly short-series cohort and do not establish generalization to independent datasets.",
+    "Paired inference is conditional on the ten fitted seeds and does not fully quantify training-seed uncertainty.",
+    "FGAN did not demonstrate statistically significant superiority over matched MBB at alpha 0.25.",
+    "The outer horizon has been used and must not be presented as untouched after this analysis."
+  ],
+  "data_attribution": {
+    "dataset": "M3 Monthly Dataset, Version 2",
+    "citation": "Godahewa, R., Bergmeir, C., & Webb, G. (2020). M3 Monthly Dataset (Version 2). Zenodo.",
+    "doi": "10.5281/zenodo.3898398",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+}

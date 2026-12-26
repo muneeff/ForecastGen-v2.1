@@ -1,0 +1,6 @@
+trend,damped_trend,seasonal,n_series
+None,False,None,178
+None,False,add,1
+add,False,None,78
+add,True,None,84
+add,True,add,1

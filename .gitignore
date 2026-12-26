@@ -1,0 +1,45 @@
+# Python environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local credentials only
+.env
+.env.*
+!.env.example
+
+# LaTeX generated files
+manuscript/*.aux
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.fdb_latexmk
+manuscript/*.fls
+manuscript/*.log
+manuscript/*.out
+manuscript/*.synctex.gz
+manuscript/build/
+
+# Wiley template support supplied for local compilation; obtain from Wiley for public use
+manuscript/USG.cls
+manuscript/NJDapacite.sty
+manuscript/WileyNJD-APA.bst
+manuscript/lettersp.sty
+manuscript/images/openaccess
+
+# Machine-specific artifacts
+.DS_Store
+Thumbs.db
+manuscript/*.cls
+manuscript/*.sty
+manuscript/*.bst
+manuscript/images/
+manuscript/Wiley_logo*
+
+# Private manuscript submission files - do not publish
+manuscript/*.tex
+manuscript/*.bib
+manuscript/main.pdf
+manuscript/*.pag
+manuscript/manuscript.zip

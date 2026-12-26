@@ -1,0 +1,3 @@
+comparison,tested_arm,reference_arm,evaluation_role,n_series,mean_paired_MASE_difference,paired_difference_CI95_low,paired_difference_CI95_high,win_rate_vs_real_only,bootstrap_replicates,bootstrap_seed,bootstrap_method,inferential_status
+Naive minus Real-only,Naive,real_only,fixed_baseline_descriptive,342,0.25280813172985606,0.20241281686032983,0.30720668295943515,0.2777777777777778,3000,9090,95% percentile paired bootstrap over series,descriptive_only_excluded_from_11_test_family
+SeasonalNaive12 minus Real-only,SeasonalNaive12,real_only,fixed_baseline_descriptive,342,0.20799765840127246,0.16540598120240438,0.24930812620834883,0.23391812865497075,3000,9091,95% percentile paired bootstrap over series,descriptive_only_excluded_from_11_test_family

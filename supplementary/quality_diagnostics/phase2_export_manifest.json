@@ -1,0 +1,1162 @@
+{
+  "project_root": "D:\\Reviewer\\ForecastGen-Research\\ForecastGen_v2.1",
+  "dataset_path": "D:\\Reviewer\\ForecastGen-Research\\ForecastGen_v2.1\\data\\processed\\m3_monthly_short_cohort.json",
+  "outer_results_path": "D:\\Reviewer\\ForecastGen-Research\\ForecastGen_v2.1\\results\\outer_test_v1",
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "n_series": 342,
+  "n_real_training_windows": 7657,
+  "window_length": 30,
+  "descriptor_names": [
+    "window_mean",
+    "log_std",
+    "trend_slope",
+    "log_diff_std",
+    "acf_1",
+    "acf_2",
+    "acf_3",
+    "acf_6",
+    "acf_12"
+  ],
+  "device_request": "auto",
+  "pool_stages": [
+    "raw",
+    "filtered",
+    "matched"
+  ],
+  "methods": [
+    "FGAN",
+    "MBB"
+  ],
+  "quality_metrics": [
+    "normalized Wasserstein distance for nine descriptors",
+    "Wasserstein distance for pooled first differences, normalized by real first-difference SD",
+    "absolute mean ACF gaps at lags 1, 2, 3, 6, and 12"
+  ],
+  "diversity_duplicate_metrics": [
+    "exact duplicate counts and fractions",
+    "within-pool nearest-neighbour RMSE distribution",
+    "generated-to-real nearest-neighbour RMSE distribution",
+    "near-duplicate rates at fixed RMSE tolerances 1e-6, 1e-4, 1e-3, 1e-2",
+    "near-neighbour rates relative to the real-window 1st and 5th percentile baselines",
+    "exact overlap rate with real training windows"
+  ],
+  "important_limitations": [
+    "All diagnostics are global across pooled windows; generated-window series-owner identities are not emitted by the current generator API.",
+    "Near-duplicate rates are reported over multiple thresholds and against real-window nearest-neighbour baselines; they are diagnostics, not formal privacy guarantees.",
+    "The archive contains only development/training windows and synthetic candidate pools; it does not use outer-test targets for quality metrics.",
+    "The script regenerates pools from saved checkpoints because the original run saved counts/diagnostics but not the window arrays themselves."
+  ],
+  "seeds_detail": [
+    {
+      "seed": 101,
+      "checkpoint_sha256": "d5bcafe2c190963d07139a23551b2d69460775b48efa1b2b5a3d27c99d79184f",
+      "source_diagnostic_sha256": "a65c3fe6ccb79600b073b2cdbad1fa8b1f6f2436973cdf539f69fc698d87bac7",
+      "export_npz": "pools\\quality_pools_seed_101.npz",
+      "export_npz_sha256": "976feaf098b7bc13c779634864defa32c314386958ea3b2acc5486ace8da15fe",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2456,
+          "expected": 2456,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1788,
+          "expected": 1788,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1788,
+          "expected": 1788,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1788,
+          "expected": 1788,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.904011550985887,
+        "synthetic_to_real_std_ratio": 0.9662305052534181,
+        "synthetic_median_within_window_std": 0.8688731479780728,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8050555019041279,
+        "synthetic_to_real_nn_ratio": 1.0326339838673964,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2456,
+        "retention_fraction": 0.16037612642026902,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7525390036184577,
+        "synthetic_to_real_nn_median_after": 0.48639054417067185,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1788,
+        "retention_fraction": 0.11617933723196881,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8302391214369779,
+        "synthetic_to_real_nn_median_after": 0.4886044502476553,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1788,
+        "fgan_pool_before_match": 2456,
+        "mbb_pool_before_match": 1788,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 102,
+      "checkpoint_sha256": "54b29a84cce49279640ca479e66512b8e2c1243ef4a988c3e8e643cb877d64ea",
+      "source_diagnostic_sha256": "886deb4480bd5e556205336b7cb3b8a1cef0ed19cd388a0d94e13bf9e40b1c17",
+      "export_npz": "pools\\quality_pools_seed_102.npz",
+      "export_npz_sha256": "868c4b8bca86a868b3d4293afbb8097fae917ade5a4380148ce8b070492324cf",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2593,
+          "expected": 2593,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1740,
+          "expected": 1740,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1740,
+          "expected": 1740,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1740,
+          "expected": 1740,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9087495134143366,
+        "synthetic_to_real_std_ratio": 0.9712945598289597,
+        "synthetic_median_within_window_std": 0.8812026682912697,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8092329097144566,
+        "synthetic_to_real_nn_ratio": 1.0379922893000226,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2593,
+        "retention_fraction": 0.16932218884680683,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7341479709506795,
+        "synthetic_to_real_nn_median_after": 0.48442332820993256,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1740,
+        "retention_fraction": 0.11306042884990253,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8326900823814337,
+        "synthetic_to_real_nn_median_after": 0.4859916277833971,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1740,
+        "fgan_pool_before_match": 2593,
+        "mbb_pool_before_match": 1740,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 103,
+      "checkpoint_sha256": "1ff9ab4797a2130dd397ca7a7eaa5d38f76524e9e8917268c8a1d25df34f1c9d",
+      "source_diagnostic_sha256": "def96ac80bc8ce87e1811bf94116d45973d60df84d20200959f1ae567cc97e0a",
+      "export_npz": "pools\\quality_pools_seed_103.npz",
+      "export_npz_sha256": "ad0f747993c23eeb6e56fb3a6161a26ce3c505490cf8931d1b47e6d024cbff07",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2495,
+          "expected": 2495,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1787,
+          "expected": 1787,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1787,
+          "expected": 1787,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1787,
+          "expected": 1787,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9067787494459869,
+        "synthetic_to_real_std_ratio": 0.9691881572472703,
+        "synthetic_median_within_window_std": 0.8793511409482474,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8090362088775164,
+        "synthetic_to_real_nn_ratio": 1.0377399837528904,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2495,
+        "retention_fraction": 0.16292281572417397,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7449958067726974,
+        "synthetic_to_real_nn_median_after": 0.4864138886860783,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1787,
+        "retention_fraction": 0.1161143599740091,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8324258388309824,
+        "synthetic_to_real_nn_median_after": 0.4838769060007801,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1787,
+        "fgan_pool_before_match": 2495,
+        "mbb_pool_before_match": 1787,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 104,
+      "checkpoint_sha256": "d56be4143af8e1598ba22a25a1e8c7680604854c3f9e185f9263b701183cf1f5",
+      "source_diagnostic_sha256": "4c58f6e0f3c77c2c7f317ee94136eb571e6082ae00b528574d88783f1a98b094",
+      "export_npz": "pools\\quality_pools_seed_104.npz",
+      "export_npz_sha256": "b184ca891e62c6ac74e7e8b4d9f508a298a85360eff1f578a75ac14e4a114960",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2534,
+          "expected": 2534,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1734,
+          "expected": 1734,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1734,
+          "expected": 1734,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1734,
+          "expected": 1734,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9090355536375809,
+        "synthetic_to_real_std_ratio": 0.9716002868842465,
+        "synthetic_median_within_window_std": 0.8822999257043085,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8219254068648404,
+        "synthetic_to_real_nn_ratio": 1.0542727865658958,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2534,
+        "retention_fraction": 0.1654695050280789,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7439753635743995,
+        "synthetic_to_real_nn_median_after": 0.48300288101061584,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1734,
+        "retention_fraction": 0.11267056530214425,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.82768239063268,
+        "synthetic_to_real_nn_median_after": 0.4856421242839445,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1734,
+        "fgan_pool_before_match": 2534,
+        "mbb_pool_before_match": 1734,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 105,
+      "checkpoint_sha256": "45cd1a6aec24d3cf713ec9b5b066ab8f8ebc524cdbb8546f0f13da21b359b2ed",
+      "source_diagnostic_sha256": "efcd35b988483fdc05be48a521d26933c71e88b17b57875af3262f54bdc42bb9",
+      "export_npz": "pools\\quality_pools_seed_105.npz",
+      "export_npz_sha256": "510b1315f1ac645919592a5a534c8d170702a02098aa5bdedecd0a440e37a544",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2535,
+          "expected": 2535,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1689,
+          "expected": 1689,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1689,
+          "expected": 1689,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1689,
+          "expected": 1689,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.906979710703788,
+        "synthetic_to_real_std_ratio": 0.9694029497435053,
+        "synthetic_median_within_window_std": 0.8792346752692914,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8075792036640286,
+        "synthetic_to_real_nn_ratio": 1.0358711025458671,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2535,
+        "retention_fraction": 0.16553480475382004,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7411764539249777,
+        "synthetic_to_real_nn_median_after": 0.4832343257767962,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1689,
+        "retention_fraction": 0.10974658869395712,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8336051348091347,
+        "synthetic_to_real_nn_median_after": 0.48746893918660933,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1689,
+        "fgan_pool_before_match": 2535,
+        "mbb_pool_before_match": 1689,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 106,
+      "checkpoint_sha256": "2f38502bca9f691d159604bfe4c112809d95fd62d99e85d7b62ae80eb56e7fb1",
+      "source_diagnostic_sha256": "9507821184850a8bf63bff76ad03c5af4dfd2eb001a9dd365478f1c60ac0719b",
+      "export_npz": "pools\\quality_pools_seed_106.npz",
+      "export_npz_sha256": "56fe7533f181ac666b8ad92fc97284bd39b3a949fcb1964980e95030653e1322",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2426,
+          "expected": 2426,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1773,
+          "expected": 1773,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1773,
+          "expected": 1773,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1773,
+          "expected": 1773,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.8985081929427091,
+        "synthetic_to_real_std_ratio": 0.9603483764057821,
+        "synthetic_median_within_window_std": 0.8722033173120944,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8121781708375476,
+        "synthetic_to_real_nn_ratio": 1.0417701365662966,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2426,
+        "retention_fraction": 0.15841713464803447,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7482881678126776,
+        "synthetic_to_real_nn_median_after": 0.4871197608620945,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1773,
+        "retention_fraction": 0.1152046783625731,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8294535958793706,
+        "synthetic_to_real_nn_median_after": 0.48500047225576365,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1773,
+        "fgan_pool_before_match": 2426,
+        "mbb_pool_before_match": 1773,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 107,
+      "checkpoint_sha256": "4fcbe718b9c70c12d5c668ab89c7a9719c84b2772184eea880ea6f8a65e9538d",
+      "source_diagnostic_sha256": "0a78826758e3781a4a21fa06ae0f9dd490b496c81581950f8bcab3e2aafafc71",
+      "export_npz": "pools\\quality_pools_seed_107.npz",
+      "export_npz_sha256": "36976e23ec02ef89f13c263fa9fc376926151deea291c7586e267ffbb76142c9",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2518,
+          "expected": 2518,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1754,
+          "expected": 1754,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1754,
+          "expected": 1754,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1754,
+          "expected": 1754,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9023439769209496,
+        "synthetic_to_real_std_ratio": 0.9644481597407366,
+        "synthetic_median_within_window_std": 0.8748784433598285,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8132591049440666,
+        "synthetic_to_real_nn_ratio": 1.0431566363667113,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2518,
+        "retention_fraction": 0.16442470941622045,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7461968194456732,
+        "synthetic_to_real_nn_median_after": 0.4845013917147858,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1754,
+        "retention_fraction": 0.11397011046133854,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8285568266678478,
+        "synthetic_to_real_nn_median_after": 0.4843463424090714,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1754,
+        "fgan_pool_before_match": 2518,
+        "mbb_pool_before_match": 1754,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 108,
+      "checkpoint_sha256": "1dc6a92644fbfbefe3fd909643f14894a47130ee76f9931e125e76ad86e48269",
+      "source_diagnostic_sha256": "8d6f6ea19df3a115e40fcaec13e68b312e86cb9e07a3449a6d40dd5971d6655d",
+      "export_npz": "pools\\quality_pools_seed_108.npz",
+      "export_npz_sha256": "8475c0394dcfc19347523e09a3e8d7052c864ed8580bd9803a7f2be36ea16e2d",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2450,
+          "expected": 2450,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1766,
+          "expected": 1766,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1766,
+          "expected": 1766,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1766,
+          "expected": 1766,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9045077999230359,
+        "synthetic_to_real_std_ratio": 0.9667609087208847,
+        "synthetic_median_within_window_std": 0.8737288694600378,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8048324287692085,
+        "synthetic_to_real_nn_ratio": 1.0323478509244368,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2450,
+        "retention_fraction": 0.15998432806582213,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7452519168247678,
+        "synthetic_to_real_nn_median_after": 0.48521766272616595,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1766,
+        "retention_fraction": 0.1147498375568551,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8251933722946653,
+        "synthetic_to_real_nn_median_after": 0.4859268477346832,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1766,
+        "fgan_pool_before_match": 2450,
+        "mbb_pool_before_match": 1766,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 109,
+      "checkpoint_sha256": "63c2f844596db4b2380d9edabedaf37ee95d05cf5e92026fcf173b1534a28b82",
+      "source_diagnostic_sha256": "76f377621a0b6c4280b94dbc57e713d3872e07019a96ea97d53720663b182a6a",
+      "export_npz": "pools\\quality_pools_seed_109.npz",
+      "export_npz_sha256": "50b8725e6d8041ab5349f970d25b3b7e63397c8a5954451f0cb7a996582f9d1f",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2466,
+          "expected": 2466,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1768,
+          "expected": 1768,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1768,
+          "expected": 1768,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1768,
+          "expected": 1768,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.9049788391615792,
+        "synthetic_to_real_std_ratio": 0.9672643674222206,
+        "synthetic_median_within_window_std": 0.8720295017183906,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8158313610500515,
+        "synthetic_to_real_nn_ratio": 1.0464560350590597,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2466,
+        "retention_fraction": 0.16102912367768055,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7472589090765023,
+        "synthetic_to_real_nn_median_after": 0.4815122888684239,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1768,
+        "retention_fraction": 0.11487979207277453,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8289653252386318,
+        "synthetic_to_real_nn_median_after": 0.48545850283507186,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1768,
+        "fgan_pool_before_match": 2466,
+        "mbb_pool_before_match": 1768,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    },
+    {
+      "seed": 110,
+      "checkpoint_sha256": "af0b65037c73ec15207b0735e83bc240ddeacf144bf6bc8bfdbacb5deb1f23ac",
+      "source_diagnostic_sha256": "a32482b536174e529238bd8323cbfc3cb89dd105ccf240b3c396b4c994e33982",
+      "export_npz": "pools\\quality_pools_seed_110.npz",
+      "export_npz_sha256": "14f4855abfb85b957911c388a3f1a8cd6c8d9e1b84d4b2447abe5648d4eaa1ef",
+      "reconstruction_checks": {
+        "fgan_candidate_count": {
+          "actual": 15314,
+          "expected": 15314,
+          "passed": true
+        },
+        "fgan_retained_count": {
+          "actual": 2445,
+          "expected": 2445,
+          "passed": true
+        },
+        "mbb_candidate_count": {
+          "actual": 15390,
+          "expected": 15390,
+          "passed": true
+        },
+        "mbb_retained_count": {
+          "actual": 1828,
+          "expected": 1828,
+          "passed": true
+        },
+        "matched_pool_count": {
+          "actual": 1828,
+          "expected": 1828,
+          "passed": true
+        },
+        "matched_mbb_count": {
+          "actual": 1828,
+          "expected": 1828,
+          "passed": true
+        }
+      },
+      "fgan_quality_reconstruction": {
+        "finite": true,
+        "real_global_std": 0.9356065101130513,
+        "synthetic_global_std": 0.911877659450583,
+        "synthetic_to_real_std_ratio": 0.9746380017593339,
+        "synthetic_median_within_window_std": 0.8822721941182734,
+        "real_leave_one_out_nn_median": 0.7796136041233317,
+        "synthetic_to_real_nn_median": 0.8064672720847261,
+        "synthetic_to_real_nn_ratio": 1.034444842699425,
+        "numerical_collapse_check": "PASS",
+        "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+      },
+      "fgan_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15314,
+        "synthetic_retained_count": 2445,
+        "retention_fraction": 0.15965782943711637,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.7426702631912154,
+        "synthetic_to_real_nn_median_after": 0.4850427270768735,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "mbb_filter": {
+        "method": "training_only_descriptor_nearest_neighbour_band",
+        "lower_quantile": 0.1,
+        "upper_quantile": 0.9,
+        "lower_distance_threshold": 0.13501674131044472,
+        "upper_distance_threshold": 0.5485521155192128,
+        "real_window_count": 7657,
+        "synthetic_input_count": 15390,
+        "synthetic_retained_count": 1828,
+        "retention_fraction": 0.11877842755035738,
+        "real_leave_one_out_nn_median": 0.29790524763903165,
+        "synthetic_to_real_nn_median_before": 0.8270234031688741,
+        "synthetic_to_real_nn_median_after": 0.48679541345573357,
+        "feature_names": [
+          "window_mean",
+          "log_std",
+          "trend_slope",
+          "log_diff_std",
+          "acf_1",
+          "acf_2",
+          "acf_3",
+          "acf_6",
+          "acf_12"
+        ],
+        "fit_data": "real_training_windows_only"
+      },
+      "pool_matching": {
+        "matched_pool_size": 1828,
+        "fgan_pool_before_match": 2445,
+        "mbb_pool_before_match": 1828,
+        "matching_rule": "downsample larger filtered pool without replacement using fixed seed"
+      },
+      "notes": "Pools regenerated from saved checkpoints and deterministic seeds; original counts and selected quality diagnostics verified."
+    }
+  ]
+}

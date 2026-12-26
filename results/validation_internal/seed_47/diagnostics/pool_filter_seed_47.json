@@ -1,0 +1,74 @@
+{
+  "fgan_raw_quality": {
+    "finite": true,
+    "real_global_std": 0.9614141152919821,
+    "synthetic_global_std": 0.9175258985561062,
+    "synthetic_to_real_std_ratio": 0.954350351176713,
+    "synthetic_median_within_window_std": 0.9325541538952349,
+    "real_leave_one_out_nn_median": 0.7323051483609155,
+    "synthetic_to_real_nn_median": 0.8485804464212383,
+    "synthetic_to_real_nn_ratio": 1.1587798451498226,
+    "numerical_collapse_check": "PASS",
+    "interpretation": "Numerical and approximate memorization diagnostics only; not evidence of forecasting utility or a formal privacy test."
+  },
+  "fgan_filter": {
+    "method": "training_only_descriptor_nearest_neighbour_band",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "lower_distance_threshold": 0.20739888347830565,
+    "upper_distance_threshold": 0.8274623538270388,
+    "real_window_count": 1501,
+    "synthetic_input_count": 3002,
+    "synthetic_retained_count": 1077,
+    "retention_fraction": 0.3587608261159227,
+    "real_leave_one_out_nn_median": 0.500318391650924,
+    "synthetic_to_real_nn_median_before": 0.9402229575431189,
+    "synthetic_to_real_nn_median_after": 0.6824576232934128,
+    "feature_names": [
+      "window_mean",
+      "log_std",
+      "trend_slope",
+      "log_diff_std",
+      "acf_1",
+      "acf_2",
+      "acf_3",
+      "acf_6",
+      "acf_12"
+    ],
+    "fit_data": "real_training_windows_only"
+  },
+  "mbb_filter": {
+    "method": "training_only_descriptor_nearest_neighbour_band",
+    "lower_quantile": 0.1,
+    "upper_quantile": 0.9,
+    "lower_distance_threshold": 0.20739888347830565,
+    "upper_distance_threshold": 0.8274623538270388,
+    "real_window_count": 1501,
+    "synthetic_input_count": 3078,
+    "synthetic_retained_count": 419,
+    "retention_fraction": 0.13612735542560103,
+    "real_leave_one_out_nn_median": 0.500318391650924,
+    "synthetic_to_real_nn_median_before": 1.3986564237216017,
+    "synthetic_to_real_nn_median_after": 0.7133858650469015,
+    "feature_names": [
+      "window_mean",
+      "log_std",
+      "trend_slope",
+      "log_diff_std",
+      "acf_1",
+      "acf_2",
+      "acf_3",
+      "acf_6",
+      "acf_12"
+    ],
+    "fit_data": "real_training_windows_only"
+  },
+  "pool_size_matching": {
+    "matched_pool_size": 419,
+    "fgan_pool_before_match": 1077,
+    "mbb_pool_before_match": 419,
+    "matching_rule": "downsample larger filtered pool without replacement using fixed seed",
+    "fgan_filtered_before_match": 1077,
+    "mbb_filtered_before_match": 419
+  }
+}

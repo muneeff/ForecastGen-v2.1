@@ -1,0 +1,21 @@
+{
+  "purpose": "Preserved historical outer-test result tables",
+  "source_commit": "3accdf714c150a02968de7ffb2bd1acefdd7ef8f",
+  "bootstrap_replicates": 3000,
+  "bootstrap_method": "95% percentile bootstrap over series",
+  "status": "historical_reference_not_current_primary_analysis",
+  "files": [
+    {
+      "original_git_path": "results/outer_test_v1/final_summary.csv",
+      "archived_path": "results/outer_test_v1/legacy_reference/final_summary.csv",
+      "sha256": "e71d5960a52923d4c1811a8133be9bd22279c81fc338f762f1e6a788f024c345",
+      "size_bytes": 2040
+    },
+    {
+      "original_git_path": "results/outer_test_v1/paired_effects.csv",
+      "archived_path": "results/outer_test_v1/legacy_reference/paired_effects.csv",
+      "sha256": "29b610666e9b9709105d56951db76199c87aedf6165879be5bd135ac896a5c1c",
+      "size_bytes": 2020
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "stage": "internal_validation_selection",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "candidate_alphas": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "gan_updates": 1600,
+  "gan_batch_size": 64,
+  "critic_steps": 3,
+  "gan_width": 64,
+  "predictor": "ResidualMLP(context=12,horizon=18,hidden=64,dropout=0.1)",
+  "predictor_updates": 400,
+  "predictor_batch_size": 64,
+  "device_request": "cpu",
+  "python_version": "3.13.5",
+  "torch_version": "2.10.0+cpu",
+  "dataset_path": "data/processed/m3_monthly_short_development.json",
+  "validation_series": 342,
+  "validation_windows": 1501,
+  "augmentation_filter": "training-only descriptor nearest-neighbour band q10-q90",
+  "filter_applied_equally_to_fgan_and_mbb": true,
+  "filtered_fgan_and_mbb_pool_sizes_matched": true,
+  "reuse_fgan_checkpoint_dir": "results/validation_internal",
+  "resumed_completed_seed_results": [
+    11,
+    29,
+    47
+  ],
+  "raw_fgan_ablation_alpha": 0.25,
+  "validation_seed_source": "pretrained internal-training FGAN checkpoints included in this release; model regenerated deterministically for each seed",
+  "validation_note": "The predictor/filter/MBB validation experiment was rerun with the current code using the three completed FGAN checkpoints. The official outer horizon was not opened."
+}

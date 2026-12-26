@@ -1,0 +1,56 @@
+{
+  "analysis": "ForecastGen v2.1 outer-test paired statistical analysis",
+  "input_csv": "results/outer_test_v1/final_per_series.csv",
+  "experiment_manifest": "results/outer_test_v1/experiment_manifest.json",
+  "n_series": 342,
+  "seeds": [
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110
+  ],
+  "predeclared_positive_alpha_grid": [
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selected_alpha_from_internal_validation": 0.25,
+  "n_learned_arms": 11,
+  "n_predeclared_tests": 11,
+  "primary_metric": "MASE",
+  "analysis_unit": "series; each series' MASE is averaged over the predeclared seeds before paired inference",
+  "test": "two-sided Wilcoxon signed-rank on paired series-level mean differences",
+  "multiplicity_adjustment": "Holm across the complete 11-comparison family",
+  "confidence_interval": "95% percentile paired bootstrap over series; pointwise, not simultaneous",
+  "seed_variability": "reported descriptively in final_per_seed_summary.csv and final_per_seed_effects.csv; seeds are not counted as independent series observations",
+  "fixed_baselines": "Reported descriptively only; excluded from the 11 learned-arm inferential comparisons. See results/outer_test_v1/statistical_analysis/fixed_baseline_effects.csv",
+  "interpretation_limit": "The bootstrap interval and Wilcoxon test quantify variation across the selected series conditional on the 10 fitted seeds; they do not establish generalization across independent datasets or fully quantify training-seed uncertainty.",
+  "bootstrap_reps": 30000,
+  "bootstrap_rng_seed": 20261225,
+  "fixed_baseline_effects_file": "results/outer_test_v1/statistical_analysis/fixed_baseline_effects.csv",
+  "fixed_baseline_effects_comparisons": [
+    "Naive minus Real-only",
+    "SeasonalNaive12 minus Real-only"
+  ],
+  "fixed_baseline_effects_row_count": 2,
+  "fixed_baseline_inference_status": "descriptive_only_excluded_from_11_test_family",
+  "fixed_baseline_effects_builder": "scripts/build_fixed_baseline_effects.py",
+  "fixed_baseline_legacy_source": "results/outer_test_v1/legacy_reference/paired_effects.csv",
+  "legacy_reference_manifest": "results/outer_test_v1/legacy_reference/legacy_reference_manifest.json",
+  "legacy_reference_files": {
+    "final_summary.csv": "results/outer_test_v1/legacy_reference/final_summary.csv",
+    "paired_effects.csv": "results/outer_test_v1/legacy_reference/paired_effects.csv"
+  },
+  "legacy_reference_source_commit": "3accdf714c150a02968de7ffb2bd1acefdd7ef8f",
+  "legacy_reference_bootstrap_replicates": 3000,
+  "legacy_reference_bootstrap_method": "95% percentile bootstrap over series",
+  "legacy_reference_status": "historical_reference_not_current_primary_analysis",
+  "current_vs_legacy_note": "The current primary analysis uses 30000 bootstrap replicates and the bootstrap_rng_seed recorded in this manifest. The preserved historical tables use 3000 replicates and their historical random-number procedure. Confidence-interval endpoints can therefore differ; point estimates were independently cross-checked."
+}

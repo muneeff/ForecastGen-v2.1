@@ -1,0 +1,64 @@
+{
+  "selected_alpha": 0.25,
+  "selection_seeds": [
+    11,
+    29,
+    47
+  ],
+  "candidate_alphas": [
+    0.0,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "selection_stage": "internal_validation_only",
+  "decision": {
+    "rule": "choose nonzero alpha only if its paired mean MASE improvement exceeds one standard error",
+    "baseline_alpha": 0.0,
+    "best_candidate_alpha": 0.25,
+    "paired_mean_MASE_difference_candidate_minus_real": -0.017864750298398253,
+    "paired_standard_error": 0.0026998033461271146,
+    "mean_improvement_MASE_units": 0.017864750298398253,
+    "passes_one_standard_error_rule": true,
+    "selected_alpha": 0.25
+  },
+  "validation_summary": [
+    {
+      "alpha": 0.0,
+      "n_series": 342,
+      "mean_MASE": 0.9510768720492847,
+      "median_MASE": 0.7714079208343436
+    },
+    {
+      "alpha": 0.25,
+      "n_series": 342,
+      "mean_MASE": 0.9332121217508864,
+      "median_MASE": 0.7578394407354605
+    },
+    {
+      "alpha": 0.5,
+      "n_series": 342,
+      "mean_MASE": 0.9446963390019625,
+      "median_MASE": 0.7597725444654508
+    },
+    {
+      "alpha": 1.0,
+      "n_series": 342,
+      "mean_MASE": 0.9459796048142463,
+      "median_MASE": 0.7622083047361999
+    },
+    {
+      "alpha": 2.0,
+      "n_series": 342,
+      "mean_MASE": 0.9601659588039773,
+      "median_MASE": 0.778548264552811
+    }
+  ],
+  "n_series": 342,
+  "predictor": "ResidualMLP",
+  "synthetic_pool_filter": "training-only descriptor NN q10-q90",
+  "validation_summary_note": "All summary metrics are internal validation only. No official outer-test values were used.",
+  "pool_matching": "For Real+FGAN versus Real+MBB direct comparisons, the larger filtered candidate pool is downsampled without replacement to match pool sizes. Synthetic-only uses the full filtered FGAN pool.",
+  "mbb_sampling": "MBB produces an equal number of candidate windows per series to match the owner-balanced FGAN sampling."
+}
